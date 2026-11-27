@@ -667,6 +667,12 @@ document.addEventListener('click', e => {
   w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
+// Открытие по QR-коду / ссылке (без #маршрута) — всегда новый подбор с приветствия.
+// Контакты (имя, телефон, доставка) сохраняем, чтобы «купить в 1 клик» оставался в 1 клик.
+if (!location.hash || location.hash === '#' || location.hash === '#/') {
+  const keep = S.contact; S = def(); S.contact = keep; save(); brandQ = ''; modelQ = '';
+  history.replaceState(null, '', location.pathname + location.search + '#/welcome');
+}
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
