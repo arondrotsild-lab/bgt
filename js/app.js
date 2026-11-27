@@ -667,38 +667,45 @@ document.addEventListener('click', e => {
   w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
-/* ---------------- установка на экран «Домой» (без панелей браузера) ---------------- */
+/* ---------------- установка на экран «Домой» (iPhone: без панелей Safari) ---------------- */
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; showInstallBar(); });
-window.addEventListener('appinstalled', () => { document.querySelector('.instbar')?.remove(); toast('Готово! Приложение БГТ на экране «Домой»'); });
 function showInstallBar() {
-  if (isStandalone() || sessionStorage.getItem('bgt.inst.x') || document.querySelector('.instbar')) return;
-  if (!isIOS() && !deferredPrompt) return;
+  if (!isIOS() || isStandalone() || sessionStorage.getItem('bgt.inst.x') || document.querySelector('.instbar')) return;
   const d = document.createElement('div'); d.className = 'instbar';
-  d.innerHTML = `<img src="assets/icons/icon-192.png" alt=""><div class="it"><b>Установите приложение БГТ</b><small>На весь экран, без адресной строки — как обычное приложение</small></div><button class="ibtn" data-inst>Установить</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
+  d.innerHTML = `<div class="ii"><img src="assets/icons/icon-192.png" alt=""></div><div class="it"><b>Откройте как приложение</b><small>На весь экран, без панелей Safari</small></div><button class="ibtn" data-inst>Как?</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
   document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
 }
+const CAPS = ['Нажмите <b>«Поделиться»</b> на панели Safari', 'Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>', 'Готово! Открывайте <b>БГТ</b> с рабочего стола — на весь экран'];
 function iosGuide() {
+  document.querySelector('.instbar')?.classList.remove('on');
+  const apps = Array.from({ length: 11 }, (_, i) => `<i style="--h:${(i * 37) % 360}"></i>`).join('');
   const ov = document.createElement('div'); ov.className = 'ov';
   ov.innerHTML = `<div class="sheet guide"><div class="grab"></div>
-    <img src="assets/icons/icon-192.png" class="gicon" alt="">
-    <h2 class="h" style="text-align:center">Приложение БГТ<br>на экран «Домой»</h2>
-    <p class="mu" style="text-align:center;font-size:13.5px;margin:6px 0 16px">Два касания — и оно будет открываться на весь экран, без панелей Safari</p>
-    <div class="gstep"><span class="gn">1</span><div>Нажмите <b>«Поделиться»</b> ${glyph('share', 'gi')} — внизу экрана${/CriOS|FxiOS/.test(navigator.userAgent) ? ' или в адресной строке' : ''} (в новых iOS — сначала ${glyph('dots', 'gi')})</div></div>
-    <div class="gstep"><span class="gn">2</span><div>Выберите <b>«На экран „Домой“»</b> ${glyph('addsq', 'gi')} и нажмите <b>«Добавить»</b></div></div>
-    <div class="gstep"><span class="gn">3</span><div>Откройте <b>БГТ</b> с иконки на рабочем столе</div></div>
-    <button class="btn" style="margin-top:16px" data-close>Понятно</button>
-    <div class="garrow">${glyph('back')}</div></div>`;
+    <h2 class="h" style="text-align:center">БГТ — как приложение</h2>
+    <p class="mu" style="text-align:center;font-size:13px;margin:4px 0 14px">Без адресной строки и кнопок браузера. Займёт 5 секунд</p>
+    <div class="gstage" data-s="0">
+      <div class="gsc s0"><div class="pagefake"><span></span><span></span><span></span></div>
+        <div class="sbar"><span>${glyph('back')}</span><span class="dim">${glyph('back')}</span><span class="hl">${glyph('share')}<em class="tap"></em></span><span>${glyph('doc')}</span><span>${glyph('addsq')}</span></div></div>
+      <div class="gsc s1"><div class="ssheet"><div class="shd"><img src="assets/icons/icon-192.png" alt=""><div><b>БГТ — корректоры</b><small>arondrotsild-lab.github.io</small></div></div>
+        <div class="srow">Скопировать</div><div class="srow">Добавить в «Избранное»</div><div class="srow hl"><span>На экран «Домой»</span>${glyph('addsq')}<em class="tap"></em></div><div class="srow">Добавить закладку</div></div></div>
+      <div class="gsc s2"><div class="home">${apps}<div class="bgt"><img src="assets/icons/icon-192.png" alt=""><small>БГТ</small></div></div></div>
+    </div>
+    <div class="gcap" id="gcap"><span class="gn">1</span><div>${CAPS[0]}</div></div>
+    <div class="gdots"><i class="on"></i><i></i><i></i></div>
+    <button class="btn" style="margin-top:14px" data-close>Понятно</button></div>`;
   document.body.appendChild(ov);
-  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.remove(); });
+  const st = ov.querySelector('.gstage'), cap = ov.querySelector('#gcap'), dots = ov.querySelectorAll('.gdots i');
+  let k = 0;
+  const show = n => { k = n; st.dataset.s = n; cap.innerHTML = `<span class="gn">${n + 1}</span><div>${CAPS[n]}</div>`; cap.classList.remove('sw'); void cap.offsetWidth; cap.classList.add('sw'); dots.forEach((d, i) => d.classList.toggle('on', i === n)); };
+  const timer = setInterval(() => show((k + 1) % 3), 3000);
+  dots.forEach((d, i) => d.onclick = () => show(i));
+  const close = () => { clearInterval(timer); ov.remove(); document.querySelector('.instbar')?.classList.add('on'); };
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
 }
-document.addEventListener('click', async e => {
+document.addEventListener('click', e => {
   if (e.target.closest('[data-instx]')) { sessionStorage.setItem('bgt.inst.x', '1'); document.querySelector('.instbar')?.remove(); return; }
-  if (!e.target.closest('[data-inst]')) return;
-  if (deferredPrompt) { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; deferredPrompt = null; if (r.outcome === 'accepted') document.querySelector('.instbar')?.remove(); }
-  else iosGuide();
+  if (e.target.closest('[data-inst]')) iosGuide();
 });
 if (isStandalone()) document.documentElement.classList.add('standalone');
 setTimeout(showInstallBar, 3500);
