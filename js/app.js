@@ -121,7 +121,7 @@ function vWelcome() {
     <h1 class="h"><span class="ln chrome">Здравствуйте!</span><span class="ln">Вас приветствует</span><span class="ln">компания</span></h1>
     <div class="bgtw" aria-label="BGT"><span class="glow"></span><i style="--k:0">B</i><i style="--k:1">G</i><i style="--k:2">T</i></div>
     <p class="hello">Мы производим собственные Нано составы — <b>масляный</b> и <b>топливный корректоры</b>. За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</p>
-    <div class="vid vert" id="wv"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe></div>
+    <div class="vid vert" id="wv" style="background:#000 url(https://i.ytimg.com/vi/${C.welcomeVideo}/hqdefault.jpg) center/cover"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe></div>
     <div class="snd">${glyph('noise')} Нажмите на видео, чтобы включить звук</div>
     <div class="wl-points">
       <div>${ico('car','silver',42)}<span>Укажите марку, модель и двигатель</span></div>
@@ -668,45 +668,56 @@ document.addEventListener('click', e => {
   w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
-/* ---------------- установка на экран «Домой» (iPhone: без панелей Safari) ---------------- */
+/* ---------------- установка на экран «Домой» (iPhone + Android): на весь экран, без панелей браузера ---------------- */
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; const b = document.querySelector('.instbar .ibtn'); if (b) b.textContent = 'Установить'; });
+window.addEventListener('appinstalled', () => { document.querySelector('.instbar')?.remove(); document.querySelector('.ov.gd')?.remove(); toast('Готово! BGT на главном экране'); });
 function showInstallBar() {
-  if (!isIOS() || isStandalone() || sessionStorage.getItem('bgt.inst.x') || document.querySelector('.instbar')) return;
+  if (!(isIOS() || isAndroid()) || isStandalone() || sessionStorage.getItem('bgt.inst.x') || document.querySelector('.instbar')) return;
   const d = document.createElement('div'); d.className = 'instbar';
-  d.innerHTML = `<div class="ii"><img src="assets/icons/icon-192.png" alt=""></div><div class="it"><b>Откройте как приложение</b><small>На весь экран, без панелей Safari</small></div><button class="ibtn" data-inst>Как?</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
+  d.innerHTML = `<div class="ii"><img src="assets/icons/icon-192.png" alt=""></div><div class="it"><b>Откройте как приложение</b><small>На весь экран, без панелей браузера</small></div><button class="ibtn" data-inst>${deferredPrompt ? 'Установить' : 'Как?'}</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
   document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
 }
-const CAPS = ['Нажмите <b>«Поделиться»</b> на панели Safari', 'Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>', 'Готово! Открывайте <b>BGT</b> с рабочего стола — на весь экран'];
-function iosGuide() {
+const GUIDE = {
+  ios: { bar: 'Safari', caps: ['Нажмите <b>«Поделиться»</b> на панели Safari', 'Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>', 'Готово! Открывайте <b>BGT</b> с рабочего стола — на весь экран'], item: 'На экран «Домой»', others: ['Скопировать', 'Добавить в «Избранное»', 'Добавить закладку'] },
+  android: { bar: 'браузера', caps: ['Нажмите <b>меню ⋮</b> в правом верхнем углу браузера', 'Выберите <b>«Установить приложение»</b> или <b>«Добавить на гл. экран»</b>', 'Готово! Открывайте <b>BGT</b> с главного экрана — на весь экран'], item: 'Установить приложение', others: ['Новая вкладка', 'Закладки', 'Поделиться…'] }
+};
+function guide() {
+  const os = isIOS() ? 'ios' : 'android', G = GUIDE[os];
   document.querySelector('.instbar')?.classList.remove('on');
   const apps = Array.from({ length: 11 }, (_, i) => `<i style="--h:${(i * 37) % 360}"></i>`).join('');
-  const ov = document.createElement('div'); ov.className = 'ov';
+  const scene0 = os === 'ios'
+    ? `<div class="pagefake"><span></span><span></span><span></span></div><div class="sbar"><span>${glyph('back')}</span><span class="dim">${glyph('back')}</span><span class="hl">${glyph('share')}<em class="tap"></em></span><span>${glyph('doc')}</span><span>${glyph('addsq')}</span></div>`
+    : `<div class="abar"><span class="url">${glyph('home')}<i>arondrotsild-lab.github.io/bgt</i></span><span class="hl">${glyph('dots', 'vdots')}<em class="tap"></em></span></div><div class="pagefake a"><span></span><span></span><span></span></div>`;
+  const scene1 = os === 'ios'
+    ? `<div class="ssheet"><div class="shd"><img src="assets/icons/icon-192.png" alt=""><div><b>BGT — корректоры</b><small>arondrotsild-lab.github.io</small></div></div>${G.others.slice(0, 2).map(x => `<div class="srow">${x}</div>`).join('')}<div class="srow hl"><span>${G.item}</span>${glyph('addsq')}<em class="tap"></em></div><div class="srow">${G.others[2]}</div></div>`
+    : `<div class="amenu">${G.others.map(x => `<div class="srow">${x}</div>`).join('')}<div class="srow hl"><span>${G.item}</span>${glyph('addsq')}<em class="tap"></em></div><div class="srow">Настройки</div></div>`;
+  const ov = document.createElement('div'); ov.className = 'ov gd';
   ov.innerHTML = `<div class="sheet guide"><div class="grab"></div>
     <h2 class="h" style="text-align:center">BGT — как приложение</h2>
-    <p class="mu" style="text-align:center;font-size:13px;margin:4px 0 14px">Без адресной строки и кнопок браузера. Займёт 5 секунд</p>
-    <div class="gstage" data-s="0">
-      <div class="gsc s0"><div class="pagefake"><span></span><span></span><span></span></div>
-        <div class="sbar"><span>${glyph('back')}</span><span class="dim">${glyph('back')}</span><span class="hl">${glyph('share')}<em class="tap"></em></span><span>${glyph('doc')}</span><span>${glyph('addsq')}</span></div></div>
-      <div class="gsc s1"><div class="ssheet"><div class="shd"><img src="assets/icons/icon-192.png" alt=""><div><b>BGT — корректоры</b><small>arondrotsild-lab.github.io</small></div></div>
-        <div class="srow">Скопировать</div><div class="srow">Добавить в «Избранное»</div><div class="srow hl"><span>На экран «Домой»</span>${glyph('addsq')}<em class="tap"></em></div><div class="srow">Добавить закладку</div></div></div>
-      <div class="gsc s2"><div class="home">${apps}<div class="bgt"><img src="assets/icons/icon-192.png" alt=""><small>BGT</small></div></div></div>
-    </div>
-    <div class="gcap" id="gcap"><span class="gn">1</span><div>${CAPS[0]}</div></div>
+    <p class="mu" style="text-align:center;font-size:13px;margin:4px 0 14px">Без адресной строки и кнопок ${G.bar}. Займёт 5 секунд</p>
+    <div class="gstage ${os}" data-s="0"><div class="gsc s0">${scene0}</div><div class="gsc s1">${scene1}</div>
+      <div class="gsc s2"><div class="home">${apps}<div class="bgt"><img src="assets/icons/icon-192.png" alt=""><small>BGT</small></div></div></div></div>
+    <div class="gcap" id="gcap"><span class="gn">1</span><div>${G.caps[0]}</div></div>
     <div class="gdots"><i class="on"></i><i></i><i></i></div>
     <button class="btn" style="margin-top:14px" data-close>Понятно</button></div>`;
   document.body.appendChild(ov);
   const st = ov.querySelector('.gstage'), cap = ov.querySelector('#gcap'), dots = ov.querySelectorAll('.gdots i');
   let k = 0;
-  const show = n => { k = n; st.dataset.s = n; cap.innerHTML = `<span class="gn">${n + 1}</span><div>${CAPS[n]}</div>`; cap.classList.remove('sw'); void cap.offsetWidth; cap.classList.add('sw'); dots.forEach((d, i) => d.classList.toggle('on', i === n)); };
+  const show = n => { k = n; st.dataset.s = n; cap.innerHTML = `<span class="gn">${n + 1}</span><div>${G.caps[n]}</div>`; cap.classList.remove('sw'); void cap.offsetWidth; cap.classList.add('sw'); dots.forEach((d, i) => d.classList.toggle('on', i === n)); };
   const timer = setInterval(() => show((k + 1) % 3), 3000);
   dots.forEach((d, i) => d.onclick = () => show(i));
   const close = () => { clearInterval(timer); ov.remove(); document.querySelector('.instbar')?.classList.add('on'); };
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
 }
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
   if (e.target.closest('[data-instx]')) { sessionStorage.setItem('bgt.inst.x', '1'); document.querySelector('.instbar')?.remove(); return; }
-  if (e.target.closest('[data-inst]')) iosGuide();
+  if (!e.target.closest('[data-inst]')) return;
+  if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') document.querySelector('.instbar')?.remove(); } catch (er) {} }
+  else guide();
 });
 if (isStandalone()) document.documentElement.classList.add('standalone');
 setTimeout(showInstallBar, 3500);

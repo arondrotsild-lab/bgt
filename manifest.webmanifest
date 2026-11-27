@@ -1,1 +1,26 @@
-{"name":"BGT — корректоры для масла и топлива","short_name":"BGT","start_url":"./","display":"standalone","background_color":"#0a0a0b","theme_color":"#0a0a0b","lang":"ru","icons":[{"src":"assets/icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "id": "/bgt/",
+  "name": "BGT — корректоры для масла и топлива",
+  "short_name": "BGT",
+  "description": "Подбор масляного и топливного корректора BGT под ваш автомобиль: дозировка, цена и покупка в 1 клик.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "lang": "ru",
+  "categories": ["auto", "shopping", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/screens/01.jpg", "sizes": "540x1168", "type": "image/jpeg", "form_factor": "narrow", "label": "Приветствие BGT" },
+    { "src": "assets/screens/02.jpg", "sizes": "540x1168", "type": "image/jpeg", "form_factor": "narrow", "label": "Подбор марки" },
+    { "src": "assets/screens/03.jpg", "sizes": "540x1168", "type": "image/jpeg", "form_factor": "narrow", "label": "Готовый комплект корректоров" }
+  ]
+}
