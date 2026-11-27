@@ -118,9 +118,10 @@ function vWelcome() {
   return `<div class="welcome">
     <div class="wfx"><div class="aura"></div><i class="beam"></i><i class="beam"></i><i class="beam"></i><div class="grid"></div>${sparks}</div>
     <div class="logo-wrap"><img src="assets/img/logo.png" alt="BGT"></div>
-    <h1 class="h"><span class="ln chrome">Здравствуйте!</span><span class="ln">Вас встречает</span><span class="ln red">компания БГТ</span></h1>
+    <h1 class="h"><span class="ln chrome">Здравствуйте!</span><span class="ln">Вас приветствует</span><span class="ln">компания</span></h1>
+    <div class="bgtw" aria-label="BGT"><span class="glow"></span><i style="--k:0">B</i><i style="--k:1">G</i><i style="--k:2">T</i></div>
     <p class="hello">Мы производим собственные Нано составы — <b>масляный</b> и <b>топливный корректоры</b>. За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</p>
-    <div class="vid vert" id="wv"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео БГТ"></iframe></div>
+    <div class="vid vert" id="wv"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe></div>
     <div class="snd">${glyph('noise')} Нажмите на видео, чтобы включить звук</div>
     <div class="wl-points">
       <div>${ico('car','silver',42)}<span>Укажите марку, модель и двигатель</span></div>
@@ -185,7 +186,7 @@ function vModel() {
     <div class="gh"><h3 class="h">Нет в списке?</h3></div><div class="custom"><input id="mcustom" placeholder="Впишите модель" value=""><button class="btn sm" style="width:auto;padding:0 18px" data-act="mcustom">OK</button></div>`);
 }
 function vOtherModel() {
-  return shell('model', `<h1 class="h">Что за техника?</h1><p class="lead">Корректоры БГТ работают в любой технике с ДВС, коробкой или редуктором</p>
+  return shell('model', `<h1 class="h">Что за техника?</h1><p class="lead">Корректоры BGT работают в любой технике с ДВС, коробкой или редуктором</p>
     <label class="fld"><span>Марка и модель</span><input id="omodel" placeholder="Напр.: Yamaha R1, КамАЗ 5490, Sea-Doo" value="${esc(S.car.brandId === OTHER ? S.car.model : '')}"></label>
     <div class="chips" style="margin-top:14px">${['Мотоцикл','Грузовик','Автобус','Спецтехника','Трактор','Катер / лодка','Генератор','Квадроцикл'].map(x => `<span data-otype="${x}" style="cursor:pointer">${x}</span>`).join('')}</div>`,
     `<button class="btn" data-act="omodel">Далее →</button>`);
@@ -308,7 +309,7 @@ function vResult() {
     <div class="ob-top"><button class="ob-back" data-go="#/q-fuel">${glyph('back')}</button><div style="flex:1;text-align:center"><img src="assets/img/logo.png" style="height:26px;margin:0 auto" alt=""></div><button class="ob-back" data-go="#/home" title="На главную">${glyph('home')}</button></div>
     <div class="ob-body" style="padding-top:12px">
       <h1 class="h" style="font-size:28px">Мы подобрали для вас</h1>
-      ${el ? `<p class="lead">Масляный корректор БГТ для редуктора вашего электромобиля</p>` : `<div class="duo"><div><img src="${P.oil.hero}" alt=""><b>Масляный корректор</b></div><i>+</i><div><img src="${P.fuel.hero}" alt=""><b>Топливный корректор</b></div></div>
+      ${el ? `<p class="lead">Масляный корректор BGT для редуктора вашего электромобиля</p>` : `<div class="duo"><div><img src="${P.oil.hero}" alt=""><b>Масляный корректор</b></div><i>+</i><div><img src="${P.fuel.hero}" alt=""><b>Топливный корректор</b></div></div>
       <p class="lead">${nSel ? `Комплект под ваш автомобиль с учётом ${nSel} ${nSel === 1 ? 'отмеченного пункта' : 'отмеченных пунктов'}` : 'Комплект для защиты вашего двигателя'}. Работают в паре: один — с трением, другой — с топливом.</p>`}
       ${carCard()}
       ${(el ? ['oil'] : ['oil', 'fuel']).map(prodBlock).join('')}
@@ -321,15 +322,15 @@ function vResult() {
 /* ---------------- buy sheet ---------------- */
 function orderLines() {
   const t = totals(), L = [];
-  if (t.useF) L.push([`Топливный корректор БГТ — ${t.f.n} × 15 мл`, t.f.price]);
-  if (t.useO) L.push([`Масляный корректор БГТ — ${kitText(t.o.k)}${t.o.extra ? ` + ${t.o.extra}×12 мл` : ''} (${num(t.o.ml)} мл)`, t.o.price]);
+  if (t.useF) L.push([`Топливный корректор BGT — ${t.f.n} × 15 мл`, t.f.price]);
+  if (t.useO) L.push([`Масляный корректор BGT — ${kitText(t.o.k)}${t.o.extra ? ` + ${t.o.extra}×12 мл` : ''} (${num(t.o.ml)} мл)`, t.o.price]);
   return { L, sum: t.sum };
 }
 const DELIV = [['pickup', 'Самовывоз', 'Москва, ул. Обручева 36 к 2'], ['courier', 'Курьер по Москве', 'в день обращения, при возможности'], ['cdek', 'СДЭК по России', 'отправка транспортной компанией']];
 function orderText() {
   const { L, sum } = orderLines(), c = S.car, k = S.contact;
   const sy = [...window.ENGINE_SYMPTOMS.filter(s => S.eng.includes(s.id)), ...window.FUEL_SYMPTOMS.filter(s => S.fs.includes(s.id))].map(s => s.title);
-  return [`Заказ из приложения БГТ`, ``, ...L.map(([n, p]) => `• ${n} — ${rub(p)}`), `Итого: ${rub(sum)}`, ``,
+  return [`Заказ из приложения BGT`, ``, ...L.map(([n, p]) => `• ${n} — ${rub(p)}`), `Итого: ${rub(sum)}`, ``,
     `Авто: ${c.brand} ${c.model}, ${FUELS[c.fuel]}${isEl() ? '' : `, ${num(c.vol)} л, масло ≈${num(oilL())} л`}`,
     sy.length ? `Беспокоит: ${sy.join(', ')}` : '',
     `Имя: ${k.name}`, `Телефон: ${k.phone}`, `Получение: ${DELIV.find(d => d[0] === k.deliv)[1]}${k.deliv === 'cdek' && k.city ? ', ' + k.city : ''}`, k.comment ? `Комментарий: ${k.comment}` : ''].filter(x => x !== '').join('\n');
@@ -368,7 +369,7 @@ function openBuy() {
     S.orders.unshift({ at: payload.at, sum: payload.lines.sum }); save();
     try { await navigator.clipboard.writeText(text); } catch(e) {}
     ov.querySelector('.sheet').innerHTML = `<div class="grab"></div><div class="done"><div class="ok">${glyph('check')}</div><h2 class="h">${sent ? 'Заказ принят!' : 'Заказ готов!'}</h2>
-      <p class="mu" style="font-size:14px">${sent ? 'Менеджер БГТ свяжется с вами в течение 15 минут.' : 'Текст заказа скопирован. Отправьте его менеджеру БГТ — одно нажатие:'}</p>
+      <p class="mu" style="font-size:14px">${sent ? 'Менеджер BGT свяжется с вами в течение 15 минут.' : 'Текст заказа скопирован. Отправьте его менеджеру BGT — одно нажатие:'}</p>
       <div style="display:grid;gap:8px;margin-top:14px">
         <a class="btn tg" href="${C.telegramBuy}" target="_blank" rel="noopener">${glyph('send')} Отправить в Telegram</a>
         ${C.whatsapp ? `<a class="btn green" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
@@ -389,7 +390,7 @@ const ICON = {
 };
 function frame(tab, title, body) {
   return `<header class="top"><a href="#/home"><img src="assets/img/logo.png" alt="BGT"></a><div class="ttl"><b>${title}</b>Корректоры для масла и топлива</div><a class="ib red" href="tel:${C.phone}" aria-label="Позвонить">${glyph('phone')}</a></header>
-  <main class="page">${body}<div class="foot"><img src="assets/img/logo.png" alt=""><div>БГТ · Центр авторестайлинга BGT Workshop</div><div>${C.address} · ${C.hours}</div></div></main>
+  <main class="page">${body}<div class="foot"><img src="assets/img/logo.png" alt=""><div>BGT · Центр авторестайлинга BGT Workshop</div><div>${C.address} · ${C.hours}</div></div></main>
   <nav class="tabs">
     <a href="#/home" class="${tab === 'home' ? 'on' : ''}">${ICON.home}Главная</a>
     <a href="#/products" class="${tab === 'products' ? 'on' : ''}">${ICON.prod}Корректоры</a>
@@ -411,13 +412,13 @@ function vHome() {
     <div class="acts"><button class="btn sm" data-act="buy">${glyph('bolt')} Купить в 1 клик</button><a class="btn ghost sm" style="width:auto;padding:0 14px" href="#/result">Подбор</a></div>
     <div style="text-align:center;margin-top:10px"><a href="#/brand" class="mu" style="font-size:12.5px">${glyph('refresh')} Пройти подбор заново / другое авто</a></div></div>`
     : `<div class="mycar"><h3 class="h">Подберите корректор для своего авто</h3><p class="mu" style="font-size:13px">1 минута: марка, двигатель, что беспокоит — и готовый комплект с ценой</p><button class="btn sm" data-go="#/brand">Начать подбор →</button></div>`;
-  return frame('home', 'БГТ', `${my}
+  return frame('home', 'BGT', `${my}
     <div class="sec"><h2 class="h">Наши корректоры</h2><a href="#/products">Все ›</a></div>
     <div class="pcards">${['fuel', 'oil'].map(k => `<a class="pcard" href="#/p/${k}"><img src="${P[k].hero}" alt=""><div><b>${P[k].short}<br>корректор</b><small>${P[k].tagline}</small><div class="pr">${k === 'fuel' ? 'от 500 ₽ · 15 мл' : '160 ₽/мл · 12/18 мл'}</div></div></a>`).join('')}</div>
     <div class="sec"><h2 class="h">Видео</h2><a href="#/videos">Все ›</a></div>
     <div class="hscroll">${window.VIDEOS.slice(0, 5).map(v => vcard(v.id)).join('')}</div>
     <div class="sec"><h2 class="h">Результаты испытаний</h2></div>
-    <div class="stats"><div class="stat"><b class="red">до 25%</b><span>экономия топлива — комплексный эффект в испытаниях</span></div><div class="stat"><b>+7,8%</b><span>крутящий момент на стенде после масляного корректора</span></div><div class="stat"><b>−7–8%</b><span>расход на двух собственных авто БГТ</span></div><div class="stat"><b>~30%</b><span>экономия у клиента на Kia Carnival</span></div></div>
+    <div class="stats"><div class="stat"><b class="red">до 25%</b><span>экономия топлива — комплексный эффект в испытаниях</span></div><div class="stat"><b>+7,8%</b><span>крутящий момент на стенде после масляного корректора</span></div><div class="stat"><b>−7–8%</b><span>расход на двух собственных авто BGT</span></div><div class="stat"><b>~30%</b><span>экономия у клиента на Kia Carnival</span></div></div>
     <div class="fine">Результаты конкретных испытаний и наблюдений, а не гарантированный эффект для каждого автомобиля.</div>
     <div class="card" style="margin-top:12px;padding:12px"><b style="font-size:14px">Сравнение на машине трения</b><table class="tbl"><tr><th>Состав</th><th>Износ ролика, мг</th><th>Износ пластины, мг</th><th>Коэф. трения</th></tr>${window.FRICTION_TEST.map((r, i, a) => `<tr class="${i === a.length - 1 ? 'me' : ''}">${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>
     <div class="sec"><h2 class="h">Как применять</h2></div>${howto()}
@@ -437,7 +438,7 @@ function vHome() {
 }
 const socials = () => `<div class="soc">${window.SOCIAL.map(s => `<a href="${s.url}" target="_blank" rel="noopener"><div class="si ${s.id}">${glyph({ yt:'youtube', tg:'send', dzen:'dzen', d2:'d2' }[s.id])}</div><div><b>${s.name}</b><small>${s.sub}</small></div></a>`).join('')}</div>`;
 function vProducts() {
-  return frame('products', 'Корректоры', `<h1 class="h" style="font-size:28px">Триботехнические составы БГТ</h1>
+  return frame('products', 'Корректоры', `<h1 class="h" style="font-size:28px">Триботехнические составы BGT</h1>
     <p class="mu" style="font-size:14px">Собственная линейка специализированных Нано составов для работы с топливом, моторными и трансмиссионными маслами. Применяются для защиты механизмов, улучшения работы трущихся пар и снижения негативного воздействия топлива — в легковой, грузовой, коммерческой, специальной, сельскохозяйственной, железнодорожной, водной и промышленной технике.</p>
     ${['fuel', 'oil'].map(k => `<a class="prod" style="display:block" href="#/p/${k}"><div class="prod-hd"><img src="${P[k].hero}" alt=""></div><div class="prod-in"><h3 class="h">${P[k].name}</h3><div class="mu" style="font-size:13px">${P[k].tagline}</div><div class="bul">${P[k].bullets.map(b => `<span>${b}</span>`).join('')}</div><div class="btn sm ghost">Подробнее →</div></div></a>`).join('')}
     <div class="sec"><h2 class="h">Калькулятор</h2></div>${calcWidget()}
@@ -478,7 +479,7 @@ function vProduct(k) {
 const docRow = d => `<a class="doc" href="${d.file || d.img}" ${d.file ? 'target="_blank" rel="noopener"' : 'data-zoomsrc="' + d.img + '"'}><div class="th">${d.img ? `<img src="${d.img}" alt="">` : 'PDF'}</div><div><b>${esc(d.title)}</b><small>${esc(d.sub)}</small></div></a>`;
 function vVideos() {
   return frame('videos', 'Видео', `<div class="vid vt" data-yt="${window.VIDEOS[0].id}" data-vert="1"><img src="${ytThumb(window.VIDEOS[0].id)}" alt=""><div class="play"><i></i></div><div class="cap">${glyph('star')} Самое популярное: ${window.VIDEOS[0].title}</div></div>
-    <div class="sec"><h2 class="h">Корректоры БГТ</h2></div>
+    <div class="sec"><h2 class="h">Корректоры BGT</h2></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${window.VIDEOS.map(v => vcard(v.id).replace('class="vcard"', 'class="vcard" style="width:auto"')).join('')}</div>
     <div class="sec"><h2 class="h">YouTube-канал</h2></div>
     <a class="card" style="display:flex;gap:12px;align-items:center" href="https://www.youtube.com/c/BGTWorkshopChannel" target="_blank" rel="noopener"><div class="si yt" style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#ff0033">${glyph('play')}</div><div><b>BGT Workshop Channel</b><div class="mu" style="font-size:12.5px">Проекты, тюнинг, тесты — подписывайтесь</div></div></a>
@@ -488,7 +489,7 @@ function vVideos() {
 }
 function vContacts() {
   return frame('contacts', 'Контакты', `<h1 class="h" style="font-size:28px">Где купить</h1>
-    <p class="mu" style="font-size:14px">Купить корректоры в Москве можно в Центре авторестайлинга БГТ: здесь рассчитают количество для вашего двигателя или агрегата и проконсультируют по применению. Доставка по Москве — курьером в день обращения (при возможности), по России — СДЭК.</p>
+    <p class="mu" style="font-size:14px">Купить корректоры в Москве можно в Центре авторестайлинга BGT: здесь рассчитают количество для вашего двигателя или агрегата и проконсультируют по применению. Доставка по Москве — курьером в день обращения (при возможности), по России — СДЭК.</p>
     <div class="ct">
       <a href="tel:${C.phone}">${ico('phone','red',40)}<div><b>${C.phoneView}</b><small>Звонок / заказ корректоров</small></div></a>
       <a href="tel:${C.phoneFree}">${ico('phone','silver',40)}<div><b>${C.phoneFreeView}</b><small>Бесплатно по России</small></div></a>
@@ -676,20 +677,20 @@ function showInstallBar() {
   d.innerHTML = `<div class="ii"><img src="assets/icons/icon-192.png" alt=""></div><div class="it"><b>Откройте как приложение</b><small>На весь экран, без панелей Safari</small></div><button class="ibtn" data-inst>Как?</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
   document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
 }
-const CAPS = ['Нажмите <b>«Поделиться»</b> на панели Safari', 'Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>', 'Готово! Открывайте <b>БГТ</b> с рабочего стола — на весь экран'];
+const CAPS = ['Нажмите <b>«Поделиться»</b> на панели Safari', 'Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>', 'Готово! Открывайте <b>BGT</b> с рабочего стола — на весь экран'];
 function iosGuide() {
   document.querySelector('.instbar')?.classList.remove('on');
   const apps = Array.from({ length: 11 }, (_, i) => `<i style="--h:${(i * 37) % 360}"></i>`).join('');
   const ov = document.createElement('div'); ov.className = 'ov';
   ov.innerHTML = `<div class="sheet guide"><div class="grab"></div>
-    <h2 class="h" style="text-align:center">БГТ — как приложение</h2>
+    <h2 class="h" style="text-align:center">BGT — как приложение</h2>
     <p class="mu" style="text-align:center;font-size:13px;margin:4px 0 14px">Без адресной строки и кнопок браузера. Займёт 5 секунд</p>
     <div class="gstage" data-s="0">
       <div class="gsc s0"><div class="pagefake"><span></span><span></span><span></span></div>
         <div class="sbar"><span>${glyph('back')}</span><span class="dim">${glyph('back')}</span><span class="hl">${glyph('share')}<em class="tap"></em></span><span>${glyph('doc')}</span><span>${glyph('addsq')}</span></div></div>
-      <div class="gsc s1"><div class="ssheet"><div class="shd"><img src="assets/icons/icon-192.png" alt=""><div><b>БГТ — корректоры</b><small>arondrotsild-lab.github.io</small></div></div>
+      <div class="gsc s1"><div class="ssheet"><div class="shd"><img src="assets/icons/icon-192.png" alt=""><div><b>BGT — корректоры</b><small>arondrotsild-lab.github.io</small></div></div>
         <div class="srow">Скопировать</div><div class="srow">Добавить в «Избранное»</div><div class="srow hl"><span>На экран «Домой»</span>${glyph('addsq')}<em class="tap"></em></div><div class="srow">Добавить закладку</div></div></div>
-      <div class="gsc s2"><div class="home">${apps}<div class="bgt"><img src="assets/icons/icon-192.png" alt=""><small>БГТ</small></div></div></div>
+      <div class="gsc s2"><div class="home">${apps}<div class="bgt"><img src="assets/icons/icon-192.png" alt=""><small>BGT</small></div></div></div>
     </div>
     <div class="gcap" id="gcap"><span class="gn">1</span><div>${CAPS[0]}</div></div>
     <div class="gdots"><i class="on"></i><i></i><i></i></div>
