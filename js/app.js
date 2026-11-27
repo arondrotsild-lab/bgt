@@ -710,12 +710,26 @@ document.addEventListener('click', e => {
 if (isStandalone()) document.documentElement.classList.add('standalone');
 setTimeout(showInstallBar, 3500);
 
-// Открытие по QR-коду / ссылке (без #маршрута) — всегда новый подбор с приветствия.
+// Каждое новое открытие (QR, ссылка, иконка на экране «Домой», восстановленная вкладка Safari)
+// — всегда новый подбор с приветствия и видео. Обновление страницы посреди подбора ответы не теряет.
 // Контакты (имя, телефон, доставка) сохраняем, чтобы «купить в 1 клик» оставался в 1 клик.
-if (!location.hash || location.hash === '#' || location.hash === '#/') {
+function freshStart() {
   const keep = S.contact; S = def(); S.contact = keep; save(); brandQ = ''; modelQ = '';
+  document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove());
   history.replaceState(null, '', location.pathname + location.search + '#/welcome');
 }
+const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+if (navType !== 'reload' || !location.hash || location.hash === '#' || location.hash === '#/') freshStart();
+window.addEventListener('pageshow', e => { if (e.persisted) { freshStart(); render(); } });
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) { freshStart(); render(); }
+});
 render();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+}
 })();
