@@ -667,6 +667,42 @@ document.addEventListener('click', e => {
   w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
+/* ---------------- установка на экран «Домой» (без панелей браузера) ---------------- */
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; showInstallBar(); });
+window.addEventListener('appinstalled', () => { document.querySelector('.instbar')?.remove(); toast('Готово! Приложение БГТ на экране «Домой»'); });
+function showInstallBar() {
+  if (isStandalone() || sessionStorage.getItem('bgt.inst.x') || document.querySelector('.instbar')) return;
+  if (!isIOS() && !deferredPrompt) return;
+  const d = document.createElement('div'); d.className = 'instbar';
+  d.innerHTML = `<img src="assets/icons/icon-192.png" alt=""><div class="it"><b>Установите приложение БГТ</b><small>На весь экран, без адресной строки — как обычное приложение</small></div><button class="ibtn" data-inst>Установить</button><button class="ix" data-instx aria-label="Закрыть">${glyph('x')}</button>`;
+  document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+}
+function iosGuide() {
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="sheet guide"><div class="grab"></div>
+    <img src="assets/icons/icon-192.png" class="gicon" alt="">
+    <h2 class="h" style="text-align:center">Приложение БГТ<br>на экран «Домой»</h2>
+    <p class="mu" style="text-align:center;font-size:13.5px;margin:6px 0 16px">Два касания — и оно будет открываться на весь экран, без панелей Safari</p>
+    <div class="gstep"><span class="gn">1</span><div>Нажмите <b>«Поделиться»</b> ${glyph('share', 'gi')} — внизу экрана${/CriOS|FxiOS/.test(navigator.userAgent) ? ' или в адресной строке' : ''} (в новых iOS — сначала ${glyph('dots', 'gi')})</div></div>
+    <div class="gstep"><span class="gn">2</span><div>Выберите <b>«На экран „Домой“»</b> ${glyph('addsq', 'gi')} и нажмите <b>«Добавить»</b></div></div>
+    <div class="gstep"><span class="gn">3</span><div>Откройте <b>БГТ</b> с иконки на рабочем столе</div></div>
+    <button class="btn" style="margin-top:16px" data-close>Понятно</button>
+    <div class="garrow">${glyph('back')}</div></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.remove(); });
+}
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-instx]')) { sessionStorage.setItem('bgt.inst.x', '1'); document.querySelector('.instbar')?.remove(); return; }
+  if (!e.target.closest('[data-inst]')) return;
+  if (deferredPrompt) { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; deferredPrompt = null; if (r.outcome === 'accepted') document.querySelector('.instbar')?.remove(); }
+  else iosGuide();
+});
+if (isStandalone()) document.documentElement.classList.add('standalone');
+setTimeout(showInstallBar, 3500);
+
 // Открытие по QR-коду / ссылке (без #маршрута) — всегда новый подбор с приветствия.
 // Контакты (имя, телефон, доставка) сохраняем, чтобы «купить в 1 клик» оставался в 1 клик.
 if (!location.hash || location.hash === '#' || location.hash === '#/') {

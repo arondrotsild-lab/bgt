@@ -511,3 +511,22 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .snd{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mu);font-size:12.5px;margin-top:10px;animation:rise .8s .9s both}
 .snd .gl{color:var(--red)}
 .vthumb.v img,.vid.vt img{transform:scale(1.8)}
+/* install bar */
+.instbar{position:fixed;left:50%;top:calc(10px + var(--safe-t));z-index:150;width:calc(100% - 20px);max-width:460px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:20px;
+  background:rgba(24,24,28,.92);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px -10px rgba(0,0,0,.9),0 0 0 1px rgba(227,38,47,.25);
+  transform:translate(-50%,-140%);transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.instbar.on{transform:translate(-50%,0)}
+.instbar img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.instbar .it{flex:1;min-width:0}.instbar b{display:block;font-size:14px}.instbar small{display:block;color:var(--mu);font-size:11.5px;line-height:1.3}
+.ibtn{flex:none;height:36px;padding:0 14px;border-radius:11px;background:linear-gradient(180deg,#f0333c,var(--red2));font-weight:800;font-size:13px;color:#fff}
+.ix{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--mu)}.ix .gl{width:16px;height:16px}
+.guide{position:relative}
+.gicon{width:76px;height:76px;border-radius:19px;margin:4px auto 14px;box-shadow:0 12px 30px -6px rgba(227,38,47,.6);animation:logo .8s both}
+.gstep{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;font-size:14px;line-height:1.4;animation:rise .6s both}
+.gstep:nth-of-type(2){animation-delay:.1s}.gstep:nth-of-type(3){animation-delay:.2s}
+.gn{width:28px;height:28px;flex:none;border-radius:9px;background:var(--red);display:grid;place-items:center;font:700 15px var(--hd)}
+.gi{color:#3b9bff;width:20px;height:20px;vertical-align:-4px;margin:0 2px}
+.garrow{position:fixed;left:50%;bottom:calc(6px + var(--safe-b));transform:translateX(-50%) rotate(-90deg);color:#fff;animation:bob 1.2s ease-in-out infinite;pointer-events:none}
+.garrow .gl{width:30px;height:30px;stroke-width:2.6;filter:drop-shadow(0 0 8px rgba(227,38,47,.9))}
+@keyframes bob{50%{bottom:calc(16px + var(--safe-b))}}
+.ov{z-index:160}.lb,.vm{z-index:170}
