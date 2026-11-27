@@ -21,12 +21,10 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
 const num = (n, d=1) => (+n).toLocaleString('ru-RU', { maximumFractionDigits:d, minimumFractionDigits:0 });
-const vk = (id, auto=1) => `https://vkvideo.ru/video_ext.php?oid=${C.welcomeVideo.oid}&id=${id}&hd=2${auto?'&autoplay=1':''}`;
-const vkPage = id => `https://vkvideo.ru/video${C.welcomeVideo.oid}_${id}`;
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const logo = (id, name) => LOGOS.has(id) ? `<img src="assets/brands/${id}.png" alt="" loading="lazy">` : `<span>${esc((name||'?').slice(0,2))}</span>`;
 const go = h => { if (location.hash === h) render(); else location.hash = h; };
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
-const VTHUMB = { '456242736':'assets/img/0d86b6.jpg','456242738':'assets/img/d07228.jpg','456242740':'assets/img/2d2c65.jpg','456242746':'assets/img/fea6be.jpg','456242747':'assets/img/389856.jpg','456242750':'assets/img/f9ae86.jpg','456242749':'assets/img/900c43.jpg','456243047':'assets/img/944250.jpg' };
 const FUELS = { petrol:'Бензин', diesel:'Дизель', hybrid:'Гибрид', gas:'Газ + бензин', electric:'Электро' };
 const MILEAGE = [['new','до 50 тыс. км'],['mid','50–150 тыс.'],['high','150–250 тыс.'],['vhigh','250 тыс.+']];
 
@@ -122,7 +120,8 @@ function vWelcome() {
     <div class="logo-wrap"><img src="assets/img/logo.png" alt="BGT"></div>
     <h1 class="h"><span class="ln chrome">Здравствуйте!</span><span class="ln">Вас встречает</span><span class="ln red">компания БГТ</span></h1>
     <p class="hello">Мы производим собственные Нано составы — <b>масляный</b> и <b>топливный корректоры</b>. За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</p>
-    <div class="vid" id="wv"><img src="assets/img/0d86b6.jpg" alt=""><div class="play"><i></i></div><div class="cap">${glyph('play')} Приветственное видео: корректоры БГТ</div></div>
+    <div class="vid vert" id="wv"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео БГТ"></iframe></div>
+    <div class="snd">${glyph('noise')} Нажмите на видео, чтобы включить звук</div>
     <div class="wl-points">
       <div>${ico('car','silver',42)}<span>Укажите марку, модель и двигатель</span></div>
       <div>${ico('checklist','green',42)}<span>Отметьте, что беспокоит в машине</span></div>
@@ -399,7 +398,7 @@ function frame(tab, title, body) {
     <a href="#/contacts" class="${tab === 'contacts' ? 'on' : ''}">${ICON.info}Контакты</a>
   </nav>`;
 }
-const vcard = id => { const v = window.VIDEOS.find(x => x.id === id); return `<button class="vcard" style="text-align:left" data-vk="${id}"><div class="vthumb"><img src="${VTHUMB[id]}" alt="" loading="lazy"><span class="tag">${v.tag}</span><div class="play"><i></i></div></div><b>${esc(v.title)}</b><small>${esc(v.sub)}</small></button>`; };
+const vcard = id => { const v = window.VIDEOS.find(x => x.id === id); return `<button class="vcard" style="text-align:left" data-yt="${id}"${v.v ? ' data-vert="1"' : ''}><div class="vthumb${v.v ? ' v' : ''}"><img src="${ytThumb(id)}" alt="" loading="lazy"><span class="tag">${v.tag}</span><div class="play"><i></i></div></div><b>${esc(v.title)}</b><small>${esc(v.sub)}</small></button>`; };
 function howto(which = 'fuel') {
   const fuel = `<ol class="steps"><li>Залейте корректор в бак: <b>4 мл на 10 л бензина</b> или <b>3 мл на 10 л дизеля</b> (шприц 15 мл ≈ 37 л бензина / 50 л дизеля)</li><li><b>Первые 3–5 заправок</b> — дайте активатору 8–12 часов, лучше оставить машину на ночь</li><li>Дальше — заливайте прямо во время заправки и сразу езжайте</li></ol>`;
   const oil = `<ol class="steps"><li>В чистую ёмкость налейте <b>до 200 мл масла</b></li><li>Добавьте корректор из шприца — <b>3 мл на 1 л</b> масла в системе</li><li>Перемешайте и залейте в масляную горловину</li><li>Запустите двигатель на <b>15–20 минут</b> на холостом ходу</li><li>Идеально — за 100–300 км до плановой замены масла</li></ol>`;
@@ -478,7 +477,7 @@ function vProduct(k) {
 }
 const docRow = d => `<a class="doc" href="${d.file || d.img}" ${d.file ? 'target="_blank" rel="noopener"' : 'data-zoomsrc="' + d.img + '"'}><div class="th">${d.img ? `<img src="${d.img}" alt="">` : 'PDF'}</div><div><b>${esc(d.title)}</b><small>${esc(d.sub)}</small></div></a>`;
 function vVideos() {
-  return frame('videos', 'Видео', `<div class="vid" data-vk="${window.VIDEOS[0].id}"><img src="${VTHUMB[window.VIDEOS[0].id]}" alt=""><div class="play"><i></i></div><div class="cap">${window.VIDEOS[0].title}</div></div>
+  return frame('videos', 'Видео', `<div class="vid vt" data-yt="${window.VIDEOS[0].id}" data-vert="1"><img src="${ytThumb(window.VIDEOS[0].id)}" alt=""><div class="play"><i></i></div><div class="cap">${glyph('star')} Самое популярное: ${window.VIDEOS[0].title}</div></div>
     <div class="sec"><h2 class="h">Корректоры БГТ</h2></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${window.VIDEOS.map(v => vcard(v.id).replace('class="vcard"', 'class="vcard" style="width:auto"')).join('')}</div>
     <div class="sec"><h2 class="h">YouTube-канал</h2></div>
@@ -600,26 +599,20 @@ document.addEventListener('pointerdown', e => {
 
 /* ---------------- media overlays ---------------- */
 function zoom(src) { const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${src}" alt=""><button class="x">${glyph('x')}</button>`; d.onclick = () => d.remove(); document.body.appendChild(d); }
-function playVK(id) {
-  const d = document.createElement('div'); d.className = 'vm';
-  d.innerHTML = `<button class="x">${glyph('x')}</button><div class="fr"><iframe src="${vk(id)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="ext">Не воспроизводится? <a class="red" href="${vkPage(id)}" target="_blank" rel="noopener">Открыть в VK Видео</a></div>`;
-  d.querySelector('.x').onclick = () => d.remove(); document.body.appendChild(d);
-}
-function playYT(id) {
-  const d = document.createElement('div'); d.className = 'vm';
-  d.innerHTML = `<button class="x">${glyph('x')}</button><div class="fr"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="ext"><a class="red" href="https://youtu.be/${id}" target="_blank" rel="noopener">Открыть на YouTube</a></div>`;
+function playYT(id, vert) {
+  const d = document.createElement('div'); d.className = 'vm' + (vert ? ' vert' : '');
+  d.innerHTML = `<button class="x">${glyph('x')}</button><div class="fr"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="ext"><a class="red" href="https://youtu.be/${id}" target="_blank" rel="noopener">Открыть на YouTube</a></div>`;
   d.querySelector('.x').onclick = () => d.remove(); document.body.appendChild(d);
 }
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,a,[data-zoom],[data-vk],[data-yt],[data-otype],[data-zoomsrc]'); if (!t) return;
+  const t = e.target.closest('button,a,[data-zoom],[data-yt],[data-otype],[data-zoomsrc]'); if (!t) return;
   const d = t.dataset;
   if (d.go) { e.preventDefault(); return go(d.go); }
   if (d.zoom !== undefined) return zoom(t.src);
   if (d.zoomsrc) { e.preventDefault(); return zoom(d.zoomsrc); }
-  if (d.vk) return playVK(d.vk);
-  if (d.yt) return playYT(d.yt);
+  if (d.yt) return playYT(d.yt, d.vert);
   if (t.id === 'wv' || t.closest('#wv')) return;
   if (d.brand) {
     if (d.brand === OTHER) { S.car = Object.assign(S.car, { brandId:OTHER, brand:'Другая техника', model:'', cls:'' }); }
@@ -671,7 +664,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => {
   const w = e.target.closest('#wv'); if (!w || w.querySelector('iframe')) return;
-  w.innerHTML = `<iframe src="${vk(C.welcomeVideo.id)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
 render();
