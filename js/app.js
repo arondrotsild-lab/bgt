@@ -117,13 +117,11 @@ function vWelcome() {
   const sparks = Array.from({ length: 22 }, () => `<i class="spark" style="--x:${(Math.random() * 100).toFixed(1)}%;--d:${(5 + Math.random() * 6).toFixed(1)}s;--dl:${(Math.random() * 7).toFixed(1)}s;--dx:${(Math.random() * 80 - 40).toFixed(0)}px"></i>`).join('');
   return `<div class="welcome">
     <div class="wfx"><div class="aura"></div><i class="beam"></i><i class="beam"></i><i class="beam"></i><div class="grid"></div>${sparks}</div>
-    <div class="logo-wrap"><img src="assets/img/logo.png" alt="BGT"></div>
-    <h1 class="h"><span class="ln chrome">Здравствуйте!</span><span class="ln">Вас приветствует</span><span class="ln">компания</span></h1>
-    <div class="bgtw" aria-label="BGT"><span class="glow"></span><i style="--k:0">B</i><i style="--k:1">G</i><i style="--k:2">T</i></div>
-    <p class="hello">Мы производим собственные Нано составы — <b>масляный</b> и <b>топливный корректоры</b>. За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</p>
-    <div class="vid vert" id="wv" style="background:#000 url(https://i.ytimg.com/vi/${C.welcomeVideo}/hqdefault.jpg) center/cover"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe></div>
-    <div class="snd">${glyph('noise')} Нажмите на видео, чтобы включить звук</div>
-    <div class="wl-points">
+    <h1 class="wh"><span class="ln hi h">Здравствуйте!</span><span class="ln sub">Вас приветствует компания</span></h1>
+    <div class="logo-wrap grey"><img src="assets/img/logo.png" alt="BGT"></div>
+    <p class="hello">Мы производим собственные <b style="white-space:nowrap">нано‑составы</b> —<br><em>масляный</em> и <em>топливный</em> корректоры.<span>За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</span></p>
+    <div class="vid vert" id="wv" style="background:#000 url(https://i.ytimg.com/vi/${C.welcomeVideo}/hqdefault.jpg) center/cover"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1&controls=0&enablejsapi=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe><button class="vsnd" aria-label="Звук">${glyph('noise')}<span>Включить звук</span></button></div>
+        <div class="wl-points">
       <div>${ico('car','silver',42)}<span>Укажите марку, модель и двигатель</span></div>
       <div>${ico('checklist','green',42)}<span>Отметьте, что беспокоит в машине</span></div>
       <div>${ico('target','red',42)}<span>Получите подбор, дозировку и цену — и купите в 1 клик</span></div>
@@ -664,8 +662,11 @@ document.addEventListener('change', e => {
   S.sel[k] = e.target.checked; save(); rerenderKeep();
 });
 document.addEventListener('click', e => {
-  const w = e.target.closest('#wv'); if (!w || w.querySelector('iframe')) return;
-  w.innerHTML = `<iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  const w = e.target.closest('#wv'); if (!w) return;
+  const f = w.querySelector('iframe'); if (!f) return;
+  const cmd = (func, args = []) => f.contentWindow.postMessage(JSON.stringify({ event:'command', func, args }), '*');
+  if (!w.classList.contains('sound')) { cmd('unMute'); cmd('setVolume', [100]); cmd('playVideo'); w.classList.add('sound'); w.classList.remove('paused'); }
+  else if (w.classList.toggle('paused')) cmd('pauseVideo'); else cmd('playVideo');
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.ov,.lb,.vm').forEach(x => x.remove()); render(); });
 /* ---------------- установка на экран «Домой» (iPhone + Android): на весь экран, без панелей браузера ---------------- */

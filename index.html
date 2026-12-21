@@ -16,13 +16,41 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261127144325">
+<link rel="stylesheet" href="css/app.css?v=20261221203731">
 </head>
 <body>
 <div id="app"></div>
-<script src="js/cars.js?v=20261127144325"></script>
-<script src="js/icons.js?v=20261127144325"></script>
-<script src="js/data.js?v=20261127144325"></script>
-<script src="js/app.js?v=20261127144325"></script>
+<script>
+(function(){
+var framed=window.top!==window.self||/[?&]frame=1/.test(location.search);
+var desk=matchMedia('(min-width:700px) and (pointer:fine)').matches;
+if(desk&&!framed){window.BGT_PHONE=1;return;}
+document.write('<script src="js/cars.js?v=20261221203731"><\/script>');
+document.write('<script src="js/icons.js?v=20261221203731"><\/script>');
+document.write('<script src="js/data.js?v=20261221203731"><\/script>');
+document.write('<script src="js/app.js?v=20261221203731"><\/script>');
+})();
+</script>
+<script>
+if(window.BGT_PHONE){(function(){
+  var u=new URL(location.href);u.searchParams.set('frame','1');
+  document.title='BGT';
+  document.body.innerHTML='<div class="ph-stage"><div class="ph"><i class="ph-btn a"></i><i class="ph-btn b"></i><i class="ph-btn c"></i><i class="ph-btn d"></i><div class="ph-scr"><div class="ph-sb"><b>9:41</b><span class="ph-di"></span><span class="ph-ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="19" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div><iframe src="'+u.pathname+u.search+u.hash+'" title="BGT" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"></iframe><i class="ph-home"></i></div></div></div>';
+  var st=document.createElement('style');st.textContent='html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#2a1012 0%,#0b0b0d 55%,#000 100%)}#app{display:none}'+
+  '.ph-stage{position:fixed;inset:0}'+
+  '.ph{position:relative;width:476px;height:992px;border-radius:78px;padding:18px;box-sizing:border-box;background:linear-gradient(145deg,#5b4636,#2c221a 45%,#6b5442);box-shadow:inset 0 0 0 2px #8a7058,inset 0 0 0 7px #120f0c,0 50px 120px -20px rgba(0,0,0,.9),0 0 90px -10px rgba(227,38,47,.25);position:absolute;left:50%;top:50%;transform-origin:center}'+
+  '.ph-scr{position:relative;width:440px;height:956px;border-radius:62px;overflow:hidden;background:#060607}'+
+  '.ph-sb{position:absolute;top:0;left:0;right:0;height:58px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 38px 0 46px;color:#fff;font:600 17px -apple-system,BlinkMacSystemFont,Helvetica,sans-serif;background:#060607}'+
+  '.ph-di{position:absolute;left:50%;top:12px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000}'+
+  '.ph-ic{display:flex;gap:6px;align-items:center}'+
+  '.ph iframe{position:absolute;top:58px;left:0;width:440px;height:898px;border:0;background:#060607}'+
+  '.ph-home{position:absolute;bottom:8px;left:50%;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}'+
+  '.ph-btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#7a6250,#3a2e24)}.ph-btn.a{left:-3px;top:180px;height:34px}.ph-btn.b{left:-3px;top:240px;height:64px}.ph-btn.c{left:-3px;top:316px;height:64px}.ph-btn.d{right:-3px;top:270px;height:100px}';
+  document.head.appendChild(st);
+  var ph=document.querySelector('.ph');
+  function fit(){var k=Math.min(1,(innerHeight-32)/992,(innerWidth-32)/476);ph.style.transform='translate(-50%,-50%) scale('+k+')';}
+  fit();addEventListener('resize',fit);
+})();}
+</script>
 </body>
 </html>

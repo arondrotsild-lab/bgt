@@ -507,7 +507,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .vthumb img{transform:scale(1.02)}
 .vid img{opacity:.85}
 .vid.vert{aspect-ratio:9/16;width:min(100%,calc(60dvh*9/16));margin:0 auto;border-radius:24px}
-.welcome .vid.vert{animation:rise .8s .5s both;box-shadow:0 30px 70px -20px rgba(227,38,47,.55),0 0 0 1px rgba(255,255,255,.1)}
+.welcome .vid.vert{width:min(64%,calc(44dvh*9/16),250px);border-radius:22px;outline:3px solid rgba(255,255,255,.06);outline-offset:5px;animation:rise .8s .5s both;box-shadow:0 30px 70px -20px rgba(227,38,47,.55),0 0 0 1px rgba(255,255,255,.1)}
 .snd{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mu);font-size:12.5px;margin-top:10px;animation:rise .8s .9s both}
 .snd .gl{color:var(--red)}
 .vthumb.v img,.vid.vt img{transform:scale(1.8)}
@@ -620,3 +620,66 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .gstage.android .srow.hl{background:rgba(227,38,47,.18);box-shadow:inset 0 0 0 1px rgba(227,38,47,.55)}
 .gstage.android .srow .gl{color:#ff5a62}
 .html.standalone .top{padding-top:calc(12px + var(--safe-t))}
+
+/* welcome header — tidy & bright */
+.welcome h1.wh{display:flex;flex-direction:column;align-items:center;gap:12px;margin:2px 0 2px;text-align:center;font-size:inherit}
+.wh .hi{display:inline-block;font-size:30px;letter-spacing:.04em;color:#fff;padding:7px 20px 8px;border-radius:999px;background:linear-gradient(180deg,#ff3b44,#c4161f);box-shadow:0 10px 30px -8px rgba(227,38,47,.9),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.wh .sub{font:800 13px/1.2 var(--bd);letter-spacing:.28em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.welcome .bgtw{margin:2px auto 10px}
+.welcome .hello{max-width:330px;margin:4px auto 20px;font-size:16.5px;line-height:1.45;color:#f2f2f4;font-weight:600}
+.welcome .hello b{color:#fff;font-weight:800}
+.welcome .hello em{font-style:normal;font-weight:800;color:#ff5a61;text-shadow:0 0 14px rgba(255,59,68,.45)}
+.welcome .hello span{display:block;margin-top:10px;font-size:14.5px;font-weight:500;color:#d6d6dc}
+
+/* welcome — compact v2 */
+.welcome{padding-top:calc(14px + var(--safe-t))}
+.welcome h1.wh{gap:8px;margin:6px 0 0}
+.wh .hi{font-size:24px;padding:5px 16px 6px}
+.wh .sub{font-size:11.5px;letter-spacing:.24em}
+.welcome .bgtw{font-size:74px;margin:0 auto 8px}
+.welcome .hello{max-width:340px;margin:0 auto 14px;padding:12px 14px;border-radius:18px;font-size:15.5px;line-height:1.4;color:#fff;font-weight:700;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px -14px rgba(227,38,47,.7),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.welcome .hello b{color:#fff;font-weight:900}
+.welcome .hello em{color:#ff6168;text-shadow:0 0 16px rgba(255,59,68,.6)}
+.welcome .hello span{margin-top:6px;font-size:13.5px;font-weight:600;color:#e4e4e8}
+
+/* welcome — fits one phone screen (v3) */
+.welcome{padding:calc(12px + var(--safe-t)) 16px calc(12px + var(--safe-b))}
+.welcome h1.wh{gap:6px;margin:4px 0 10px}
+.wh .hi{font-size:22px;padding:4px 14px 5px}
+.wh .sub{font-size:12px;letter-spacing:.18em}
+.wh .sub b{color:#ff4a52;font-weight:900;text-shadow:0 0 12px rgba(255,59,68,.7)}
+.welcome .hello{margin:0 auto 10px;padding:9px 12px;font-size:14.5px;line-height:1.35}
+.welcome .hello span{margin-top:4px;font-size:12.5px}
+.welcome .vid.vert{width:min(56%,calc(34dvh*9/16),230px)}
+.welcome .snd{margin-top:6px;font-size:11.5px}
+.welcome .wl-points{gap:6px;margin-top:10px}
+.welcome .wl-points>div{padding:7px 10px;font-size:13px}
+.welcome .wl-points svg,.welcome .wl-points img{width:32px;height:32px}
+.welcome .btn{margin-top:10px}
+
+/* grey BGT logo (same wordmark, silver) */
+.welcome .logo-wrap.grey{width:150px;margin:6px auto 12px}
+.welcome .logo-wrap.grey img{filter:grayscale(1) brightness(1.35) contrast(1.1) drop-shadow(0 8px 22px rgba(255,255,255,.18))}
+.welcome h1.wh{margin-bottom:0}
+.welcome .logo-wrap.grey img{filter:grayscale(1) brightness(2.1) contrast(1.05) drop-shadow(0 6px 20px rgba(255,255,255,.22))}
+.welcome .logo-wrap.grey{width:140px;margin:4px auto 10px}
+.welcome .vid.vert{width:min(52%,calc(31dvh*9/16),220px)}
+
+/* welcome video — app-style wide card (not a phone mockup) */
+.welcome .vid.vert{width:100%;aspect-ratio:4/3;border-radius:20px;outline:none;margin:0;cursor:pointer;
+  box-shadow:0 18px 40px -18px rgba(227,38,47,.6),0 0 0 1px rgba(255,255,255,.1)}
+.welcome .vid.vert iframe{inset:auto;left:0;top:50%;width:100%;height:auto;aspect-ratio:9/16;transform:translateY(-50%);pointer-events:none}
+.vsnd{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:0;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:700 12.5px var(--bd);pointer-events:none}
+.vsnd .gl{color:#ff4a52}
+.vid.sound .vsnd{display:none}
+.vid.paused:after{content:"❚❚";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#fff;background:rgba(0,0,0,.35)}
+/* fit real iPhone viewport (v4) */
+.welcome h1.wh{gap:5px;margin-top:2px}
+.welcome .logo-wrap.grey{width:118px;margin:2px auto 8px}
+.welcome .hello{margin-bottom:10px}
+.welcome .vid.vert{aspect-ratio:16/10}
+.welcome .wl-points{margin-top:10px;gap:6px}
+.welcome .wl-points>div{padding:6px 10px;border-radius:13px}
+@media (min-height:860px){.welcome .vid.vert{aspect-ratio:5/4}}
