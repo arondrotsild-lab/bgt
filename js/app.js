@@ -119,7 +119,7 @@ function vWelcome() {
     <div class="wfx"><div class="aura"></div><i class="beam"></i><i class="beam"></i><i class="beam"></i><div class="grid"></div>${sparks}</div>
     <h1 class="wh"><span class="ln hi h">Здравствуйте!</span><span class="ln sub">Вас приветствует компания</span></h1>
     <div class="logo-wrap grey"><img src="assets/img/logo.png" alt="BGT"></div>
-    <p class="hello">Мы производим собственные <b style="white-space:nowrap">нано‑составы</b> —<br><em>масляный</em> и <em>топливный</em> корректоры.<span>За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</span></p>
+    <p class="hello">Мы производим собственные <b style="white-space:nowrap">нано‑составы</b> —<br><em>масляный и топливный корректоры</em>.<span>За 1 минуту подберём, что нужно именно вашему автомобилю, и сколько.</span></p>
     <div class="vid vert" id="wv" style="background:#000 url(https://i.ytimg.com/vi/${C.welcomeVideo}/hqdefault.jpg) center/cover"><iframe src="https://www.youtube.com/embed/${C.welcomeVideo}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${C.welcomeVideo}&rel=0&modestbranding=1&controls=0&enablejsapi=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео BGT"></iframe><button class="vsnd" aria-label="Звук">${glyph('noise')}<span>Включить звук</span></button></div>
         <div class="wl-points">
       <div>${ico('car','silver',42)}<span>Укажите марку, модель и двигатель</span></div>
